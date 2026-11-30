@@ -3,534 +3,561 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ayaz - Portfolio | Full Stack Developer & Software Engineer" />
-  <title>Ayaz | Personal Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Ayaz Mazrun — B.Tech CSE (AI & ML) student & Full Stack Developer building digital experiences with code." />
+  <title>Ayaz Mazrun — Developer Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Background Glow & Grid -->
-  <div class="bg-pattern" aria-hidden="true"></div>
-  <div class="ambient-glow glow-1" aria-hidden="true"></div>
-  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Header with Top-Left 3-Lines Menu Icon -->
-  <header class="header">
-    <div class="header-inner">
-      <!-- 3 Lines Hamburger Menu Button (Top Left) -->
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sideNav">
-        <span class="bar bar-1"></span>
-        <span class="bar bar-2"></span>
-        <span class="bar bar-3"></span>
-      </button>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand">Ayaz<span class="brand-dot">.</span></a>
 
-      <!-- Brand / Logo -->
-      <a href="#hero" class="brand-logo">
-        <span class="logo-badge">&lt;/&gt;</span>
-        <span class="logo-name">Ayaz<span class="logo-dot">.</span></span>
-      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#open-source" class="nav-link" data-section="open-source">Open Source</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#education" class="nav-link" data-section="education">Education</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
 
-      <!-- Quick CTA in Header -->
-      <a href="#contact" class="btn btn-sm btn-outline header-cta">Let's Talk</a>
+      <div class="navbar-actions">
+        <div class="availability-pill" title="Open to internships & collaborations">
+          <span class="availability-dot" aria-hidden="true"></span>
+          <span>Available for Work</span>
+        </div>
+        <a href="#contact" class="btn btn-sm btn-outline nav-cta">Contact</a>
+        <button
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-nav-list" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-nav-link" data-section="home">Home</a>
+        <a href="#about" class="mobile-nav-link" data-section="about">About</a>
+        <a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a>
+        <a href="#open-source" class="mobile-nav-link" data-section="open-source">Open Source</a>
+        <a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a>
+        <a href="#education" class="mobile-nav-link" data-section="education">Education</a>
+        <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Side Navigation Drawer (Opened via 3-lines icon) -->
-  <aside class="side-nav" id="sideNav" aria-hidden="true">
-    <div class="side-nav-header">
-      <div class="nav-brand">
-        <span class="logo-badge">&lt;/&gt;</span>
-        <span>Navigation</span>
-      </div>
-      <button class="nav-close-btn" id="navCloseBtn" aria-label="Close menu">&times;</button>
-    </div>
-    
-    <nav class="nav-list">
-      <a href="#hero" class="nav-link active" data-section="hero">
-        <span class="nav-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        </span>
-        <span class="nav-text">Home</span>
-      </a>
-      <a href="#skills" class="nav-link" data-section="skills">
-        <span class="nav-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </span>
-        <span class="nav-text">Skills</span>
-      </a>
-      <a href="#projects" class="nav-link" data-section="projects">
-        <span class="nav-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-        </span>
-        <span class="nav-text">Projects</span>
-      </a>
-      <a href="#education" class="nav-link" data-section="education">
-        <span class="nav-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        </span>
-        <span class="nav-text">Education</span>
-      </a>
-      <a href="#achievements" class="nav-link" data-section="achievements">
-        <span class="nav-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-        </span>
-        <span class="nav-text">Achievements</span>
-      </a>
-      <a href="#contact" class="nav-link" data-section="contact">
-        <span class="nav-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </span>
-        <span class="nav-text">Contact</span>
-      </a>
-    </nav>
-
-    <div class="side-nav-footer">
-      <div class="social-links-drawer">
-        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        </a>
-        <a href="mailto:ayaz@example.com" aria-label="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-      </div>
-      <p class="copyright-mini">© 2026 Ayaz</p>
-    </div>
-  </aside>
-
-  <!-- Overlay for clicking outside drawer -->
-  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
-
-  <!-- Main Content -->
   <main>
-    <!-- HERO SECTION: Interactive Image & Name by its side -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-container">
-        
-        <!-- Interactive Image Card with 3D Parallax & Hover -->
-        <div class="hero-image-wrapper">
-          <div class="interactive-card-3d" id="interactiveCard" tabindex="0" role="region" aria-label="Interactive Profile Portrait">
-            <!-- Glare reflection effect layer -->
-            <div class="card-glare" id="cardGlare"></div>
-            
-            <!-- Card inner content -->
-            <div class="card-inner">
-              <div class="avatar-ring">
-                <!-- High-quality Stylized Avatar SVG illustration -->
-                <svg class="avatar-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#4f46e5" />
-                      <stop offset="50%" stop-color="#7c3aed" />
-                      <stop offset="100%" stop-color="#06b6d4" />
-                    </linearGradient>
-                    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#fed7aa" />
-                      <stop offset="100%" stop-color="#fbcfe8" />
-                    </linearGradient>
-                    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#1e1b4b" />
-                      <stop offset="100%" stop-color="#312e81" />
-                    </linearGradient>
-                    <linearGradient id="clothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#0f172a" />
-                      <stop offset="100%" stop-color="#1e293b" />
-                    </linearGradient>
-                  </defs>
-                  <!-- Background circle -->
-                  <circle cx="120" cy="120" r="110" fill="url(#avatarBg)" opacity="0.9" />
-                  <circle cx="120" cy="120" r="105" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
-                  
-                  <!-- Body & Hoodie -->
-                  <path d="M50 220 C60 170, 85 160, 120 160 C155 160, 180 170, 190 220 Z" fill="url(#clothGrad)" />
-                  <path d="M90 160 L120 190 L150 160" stroke="#6366f1" stroke-width="4" stroke-linecap="round" fill="none" />
-                  
-                  <!-- Neck -->
-                  <rect x="105" y="130" width="30" height="35" rx="6" fill="url(#skinGrad)" />
-                  
-                  <!-- Head -->
-                  <ellipse cx="120" cy="105" rx="42" ry="48" fill="url(#skinGrad)" />
-                  
-                  <!-- Hair Modern Cut -->
-                  <path d="M76 95 C74 65, 95 48, 120 48 C145 48, 166 65, 164 95 C155 82, 140 76, 120 76 C100 76, 85 82, 76 95 Z" fill="url(#hairGrad)" />
-                  
-                  <!-- Glasses / Specs -->
-                  <rect x="92" y="94" width="22" height="15" rx="4" stroke="#e0e7ff" stroke-width="3" fill="rgba(255,255,255,0.15)" />
-                  <rect x="126" y="94" width="22" height="15" rx="4" stroke="#e0e7ff" stroke-width="3" fill="rgba(255,255,255,0.15)" />
-                  <line x1="114" y1="100" x2="126" y2="100" stroke="#e0e7ff" stroke-width="3" stroke-linecap="round" />
-                  
-                  <!-- Eyes -->
-                  <circle cx="103" cy="101" r="3" fill="#1e1b4b" />
-                  <circle cx="137" cy="101" r="3" fill="#1e1b4b" />
-                  <circle cx="104.5" cy="99.5" r="1" fill="#ffffff" />
-                  <circle cx="138.5" cy="99.5" r="1" fill="#ffffff" />
-                  
-                  <!-- Smile -->
-                  <path d="M110 128 Q120 135 130 128" stroke="#be185d" stroke-width="3" stroke-linecap="round" fill="none" />
-                  
-                  <!-- Tech symbols floating -->
-                  <g class="floating-tech">
-                    <circle cx="48" cy="70" r="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-                    <text x="48" y="74" font-size="11" font-family="'JetBrains Mono', monospace" fill="#38bdf8" text-anchor="middle">&lt;/&gt;</text>
-                    
-                    <circle cx="192" cy="75" r="18" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
-                    <text x="192" y="80" font-size="13" font-family="sans-serif" fill="#a855f7" text-anchor="middle">⚡</text>
-                  </g>
-                </svg>
-              </div>
-
-              <!-- Interactive Floating Badge (Top Right) -->
-              <div class="interactive-badge badge-top">
-                <span class="badge-pulse"></span>
-                <span>Open for Work</span>
-              </div>
-
-              <!-- Interactive Floating Badge (Bottom Left) -->
-              <div class="interactive-badge badge-bottom">
-                <span class="badge-emoji">🚀</span>
-                <span>Crafting Scalable Code</span>
-              </div>
-
-              <!-- Interactive Hint Indicator -->
-              <div class="interactive-hint">
-                <span class="hint-icon">✦</span> Move cursor / click to interact
-              </div>
-            </div>
-          </div>
-
-          <!-- Ambient shadow underneath card -->
-          <div class="card-shadow-ambient"></div>
-        </div>
-
-        <!-- Name & Details Beside the Image -->
-        <div class="hero-content">
-          <div class="hero-tag">
-            <span class="status-indicator"></span>
-            <span>Welcome to my digital space</span>
-          </div>
-
-          <h1 class="hero-title">
-            Hi, I'm <span class="gradient-text hero-name">Ayaz</span>
-            <span class="wave-emoji" role="img" aria-label="waving hand">👋</span>
-          </h1>
-
-          <h2 class="hero-subtitle">
-            <span class="typewriter-prefix">I am a </span>
-            <span class="typewriter-text" id="typewriterText">Full Stack Developer</span>
-            <span class="typewriter-cursor">|</span>
-          </h2>
-
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container hero-layout fade-in">
+        <div class="hero-main">
+          <p class="hero-intro">Hello, I'm Ayaz Mazrun</p>
+          <h1 class="hero-title">Building digital experiences with code.</h1>
           <p class="hero-description">
-            Passionate software engineer focused on building elegant, performant, and human-centric digital experiences. Bridging intuitive user interfaces with robust, scalable backends.
+            I'm a Full Stack Developer focused on crafting fast, accessible, and reliable web applications—bridging clean frontend interfaces with resilient backend systems.
           </p>
-
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-number">15+</span>
-              <span class="stat-label">Projects Built</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-number">99%</span>
-              <span class="stat-label">Code Quality</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Dedication</span>
-            </div>
-          </div>
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">
-              <span>Explore Projects</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              <span>View My Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="#contact" class="btn btn-secondary">
-              <span>Contact Me</span>
-            </a>
-            <a href="#skills" class="btn btn-ghost">
-              <span>View Skills</span>
-            </a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
           </div>
 
           <div class="hero-socials">
-            <span class="social-label">Connect:</span>
-            <div class="social-icons">
-              <a href="https://github.com" target="_blank" rel="noopener" class="social-link" title="GitHub">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              </a>
-              <a href="mailto:ayaz@example.com" class="social-link" title="Email">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </a>
-            </div>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-text-link" aria-label="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <span class="social-sep" aria-hidden="true">/</span>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-text-link" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
           </div>
         </div>
 
+        <!-- Editorial Profile Summary Card -->
+        <aside class="hero-summary" aria-label="Developer overview">
+          <div class="summary-header">
+            <span class="summary-kicker">Profile</span>
+            <span class="summary-status">
+              <span class="availability-dot" aria-hidden="true"></span>
+              Open to GSoC &amp; Internships
+            </span>
+          </div>
+          <dl class="summary-list">
+            <div class="summary-row">
+              <dt>Degree</dt>
+              <dd>B.Tech in CSE (AI &amp; ML)</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Campus</dt>
+              <dd>Newton School of Technology, ADYPU</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Core Focus</dt>
+              <dd>C++, DSA &amp; Open Source</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Open Source</dt>
+              <dd>10 PRs · S-AI-Projects/awk</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="container fade-in">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index">01 / About</span>
+            <h2 class="section-heading">Thoughtful engineering from interface to infrastructure.</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <p class="about-card-text">
+            I am a first-year B.Tech student specializing in Computer Science and Engineering (AI &amp; ML), passionate about software development, problem-solving, and exploring emerging technologies. Currently, I am focusing on strengthening my programming skills in C++ and building a strong foundation in computer science fundamentals.
+          </p>
+          <p class="about-card-text">
+            My professional goal is to secure an internship through Google Summer of Code (GSoC), contribute to meaningful open-source projects, and gain practical experience working with real-world development teams.
+          </p>
+        </div>
       </div>
     </section>
 
     <!-- SKILLS SECTION -->
     <section class="section" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Core Competencies</span>
-          <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
-          <p class="section-subtitle">A collection of languages, frameworks, and developer tools I leverage to craft modern solutions.</p>
+      <div class="container fade-in">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index">02 / Skills</span>
+            <h2 class="section-heading">Technologies &amp; tools I work with.</h2>
+          </div>
         </div>
 
         <div class="skills-grid">
-          <!-- Skill Category: Frontend -->
           <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon-box frontend">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </div>
-              <h3 class="skill-category-title">Frontend Development</h3>
-            </div>
-            <p class="skill-card-desc">Building responsive, accessible, and high-performance user interfaces.</p>
-            <div class="tech-tags">
-              <span class="tech-tag">HTML5</span>
-              <span class="tech-tag">CSS3 / SCSS</span>
-              <span class="tech-tag">JavaScript (ES6+)</span>
-              <span class="tech-tag">React.js</span>
-              <span class="tech-tag">TypeScript</span>
-              <span class="tech-tag">Tailwind CSS</span>
-            </div>
-            <div class="skill-bars">
-              <div class="skill-bar-row">
-                <div class="skill-bar-info">
-                  <span>HTML5 & CSS3 Architecture</span>
-                  <span>95%</span>
-                </div>
-                <div class="skill-progress"><div class="skill-fill" style="width: 95%"></div></div>
-              </div>
-              <div class="skill-bar-row">
-                <div class="skill-bar-info">
-                  <span>Modern JavaScript / React</span>
-                  <span>90%</span>
-                </div>
-                <div class="skill-progress"><div class="skill-fill" style="width: 90%"></div></div>
-              </div>
-            </div>
+            <h3 class="skill-group-title">Languages</h3>
+            <ul class="skill-list">
+              <li class="skill-pill">Python</li>
+              <li class="skill-pill">GoLang</li>
+              <li class="skill-pill">HTML</li>
+              <li class="skill-pill">CSS</li>
+            </ul>
           </div>
 
-          <!-- Skill Category: Backend -->
           <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon-box backend">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-              </div>
-              <h3 class="skill-category-title">Backend & APIs</h3>
-            </div>
-            <p class="skill-card-desc">Designing resilient microservices, secure authentication, and databases.</p>
-            <div class="tech-tags">
-              <span class="tech-tag">Node.js</span>
-              <span class="tech-tag">Express.js</span>
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">RESTful APIs</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">MongoDB</span>
-            </div>
-            <div class="skill-bars">
-              <div class="skill-bar-row">
-                <div class="skill-bar-info">
-                  <span>Node.js & Express</span>
-                  <span>88%</span>
-                </div>
-                <div class="skill-progress"><div class="skill-fill" style="width: 88%"></div></div>
-              </div>
-              <div class="skill-bar-row">
-                <div class="skill-bar-info">
-                  <span>SQL & NoSQL Databases</span>
-                  <span>85%</span>
-                </div>
-                <div class="skill-progress"><div class="skill-fill" style="width: 85%"></div></div>
-              </div>
-            </div>
+            <h3 class="skill-group-title">Problem Solving Platforms</h3>
+            <ul class="skill-list">
+              <li class="skill-pill">LeetCode</li>
+              <li class="skill-pill">Codeforces</li>
+            </ul>
           </div>
 
-          <!-- Skill Category: Tools & DevOps -->
           <div class="skill-card">
-            <div class="skill-card-header">
-              <div class="skill-icon-box devops">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              </div>
-              <h3 class="skill-category-title">Tools & Architecture</h3>
-            </div>
-            <p class="skill-card-desc">Efficient workflows, continuous integration, version control and testing.</p>
-            <div class="tech-tags">
-              <span class="tech-tag">Git & GitHub</span>
-              <span class="tech-tag">Docker</span>
-              <span class="tech-tag">CI/CD Pipelines</span>
-              <span class="tech-tag">Postman</span>
-              <span class="tech-tag">Linux</span>
-              <span class="tech-tag">Figma</span>
-            </div>
-            <div class="skill-bars">
-              <div class="skill-bar-row">
-                <div class="skill-bar-info">
-                  <span>Git Workflow & Version Control</span>
-                  <span>92%</span>
-                </div>
-                <div class="skill-progress"><div class="skill-fill" style="width: 92%"></div></div>
-              </div>
-              <div class="skill-bar-row">
-                <div class="skill-bar-info">
-                  <span>DevOps & Deployment</span>
-                  <span>82%</span>
-                </div>
-                <div class="skill-progress"><div class="skill-fill" style="width: 82%"></div></div>
-              </div>
-            </div>
+            <h3 class="skill-group-title">Tools</h3>
+            <ul class="skill-list">
+              <li class="skill-pill">Git</li>
+              <li class="skill-pill">GitHub</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- OPEN SOURCE CONTRIBUTIONS SECTION -->
+    <section class="section" id="open-source">
+      <div class="container fade-in">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index">03 / Open Source</span>
+            <h2 class="section-heading">Open Source Contributions.</h2>
+          </div>
+          <span class="section-meta-note">10 Pull Requests · S-AI-Projects/awk</span>
+        </div>
+
+        <div class="oss-grid">
+          <!-- Contribution 1 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T031</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/4" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #4 on GitHub">
+                  <span>Issue #4</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/108" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #108 on GitHub">
+                  <span>PR #108</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Canonical-case rationale for largest-series-product</h3>
+            <p class="card-desc">
+              Reviewed 18 canonical test entries in <code>exercises/practice/largest-series-product/.meta/tests.toml</code> (including 5 exclusions) and documented an independently checkable rationale against standard AWK semantics.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>TOML</span>
+              <span>Canonical Tests</span>
+              <span>Git</span>
+            </div>
+          </article>
+
+          <!-- Contribution 2 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T032</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/34" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #34 on GitHub">
+                  <span>Issue #34</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/93" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #93 on GitHub">
+                  <span>PR #93</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Reproducible test-generation route for mazy-mice</h3>
+            <p class="card-desc">
+              Documented and verified the test-generation route from <code>exercises/practice/mazy-mice/.meta/tests.toml</code> to <code>test-mazy-mice.bats</code>, confirming deterministic regeneration across isolated runs.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>BATS</span>
+              <span>TOML</span>
+              <span>Test Generation</span>
+            </div>
+          </article>
+
+          <!-- Contribution 3 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T033</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/35" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #35 on GitHub">
+                  <span>Issue #35</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/105" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #105 on GitHub">
+                  <span>PR #105</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Mutation analysis &amp; verification for food-chain</h3>
+            <p class="card-desc">
+              Performed mutation analysis on the <code>verse</code> contract in <code>exercises/practice/food-chain/.meta/example.awk</code>, introducing a deliberate mutant and identifying canonical test cases that reject it.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>Mutation Testing</span>
+              <span>Test Suite</span>
+              <span>Git</span>
+            </div>
+          </article>
+
+          <!-- Contribution 4 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T034</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/36" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #36 on GitHub">
+                  <span>Issue #36</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/104" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #104 on GitHub">
+                  <span>PR #104</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Simplify colchar logic in alphametics reference</h3>
+            <p class="card-desc">
+              Refactored the column-character resolution function <code>colchar</code> in <code>exercises/practice/alphametics/.meta/example.awk</code> to clarify constraint-satisfaction backtracking while preserving the interface.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>Refactoring</span>
+              <span>Algorithms</span>
+              <span>Git</span>
+            </div>
+          </article>
+
+          <!-- Contribution 5 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T035</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/37" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #37 on GitHub">
+                  <span>Issue #37</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/103" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #103 on GitHub">
+                  <span>PR #103</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Measure scaling &amp; complexity for affine-cipher</h3>
+            <p class="card-desc">
+              Benchmarked and documented the computational cost of the <code>encrypt</code> pipeline in <code>exercises/practice/affine-cipher/.meta/example.awk</code> across three domain input sizes, separating startup overhead.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>Benchmarking</span>
+              <span>Complexity</span>
+              <span>Git</span>
+            </div>
+          </article>
+
+          <!-- Contribution 6 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T036</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/38" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #38 on GitHub">
+                  <span>Issue #38</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/101" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #101 on GitHub">
+                  <span>PR #101</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Compare acronym tokenization paradigms in AWK</h3>
+            <p class="card-desc">
+              Compared delimiter-based splitting (<code>FS</code> + <code>gsub</code>) in <code>exercises/practice/acronym/.meta/example.awk</code> against content-based tokenization (<code>FPAT</code>), verifying 100% agreement across all canonical cases.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>Tokenization</span>
+              <span>Comparative Analysis</span>
+              <span>Git</span>
+            </div>
+          </article>
+
+          <!-- Contribution 7 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T037</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/39" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #39 on GitHub">
+                  <span>Issue #39</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/102" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #102 on GitHub">
+                  <span>PR #102</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">AWK-specific guidance for killer-sudoku-helper</h3>
+            <p class="card-desc">
+              Analyzed how <code>generate_recursive</code> in <code>exercises/practice/killer-sudoku-helper/.meta/example.awk</code> uses dynamic field manipulation via <code>NF</code> and <code>$NF</code> as a recursion stack, providing examples and pitfalls.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>Recursion</span>
+              <span>Documentation</span>
+              <span>Git</span>
+            </div>
+          </article>
+
+          <!-- Contribution 8 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T038</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/40" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #40 on GitHub">
+                  <span>Issue #40</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/100" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #100 on GitHub">
+                  <span>PR #100</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Verify metadata resolution for rotational-cipher</h3>
+            <p class="card-desc">
+              Verified and documented metadata resolution in <code>exercises/practice/rotational-cipher/.meta/config.json</code>, tracing how the track runner locates <code>test-rotational-cipher.bats</code> and <code>.meta/example.awk</code>.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>JSON</span>
+              <span>Validation</span>
+              <span>Git</span>
+            </div>
+          </article>
+
+          <!-- Contribution 9 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T039</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/41" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #41 on GitHub">
+                  <span>Issue #41</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/106" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #106 on GitHub">
+                  <span>PR #106</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Focused runner with integrity checks for pythagorean-triplet</h3>
+            <p class="card-desc">
+              Built an isolated execution runner for <code>exercises/practice/pythagorean-triplet</code> that tests the reference implementation in a temporary directory, verifies SHA-256 integrity, and propagates failures.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>Bash</span>
+              <span>SHA-256</span>
+              <span>Test Runner</span>
+            </div>
+          </article>
+
+          <!-- Contribution 10 -->
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Task R06-T040</span>
+              <div class="card-links">
+                <a href="https://github.com/S-AI-Projects/awk/issues/42" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="View Issue #42 on GitHub">
+                  <span>Issue #42</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/S-AI-Projects/awk/pull/107" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="View Pull Request #107 on GitHub">
+                  <span>PR #107</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Expand series guidance, decision table &amp; contract checks</h3>
+            <p class="card-desc">
+              Expanded guidance for <code>exercises/practice/series</code> by tracing slice-generation mechanics, adding a decision table for canonical cases, and separating specified behavior from out-of-contract inputs.
+            </p>
+            <div class="card-tags">
+              <span>AWK</span>
+              <span>Specification</span>
+              <span>Decision Table</span>
+              <span>Git</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJECTS SECTION -->
-    <section class="section projects-section" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Featured Works</span>
-          <h2 class="section-title">Recent <span class="gradient-text">Projects</span></h2>
-          <p class="section-subtitle">Here are some of the web applications, interactive tools, and systems I have built.</p>
+    <section class="section" id="projects">
+      <div class="container fade-in">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index">04 / Projects</span>
+            <h2 class="section-heading">Selected work.</h2>
+          </div>
+          <span class="section-meta-note">3 Featured Builds</span>
         </div>
 
         <div class="projects-grid">
           <!-- Project 1 -->
-          <article class="project-card">
-            <div class="project-preview">
-              <div class="preview-badge">Full Stack</div>
-              <div class="project-art gradient-art-1">
-                <div class="art-window">
-                  <div class="art-bar"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
-                  <div class="art-content">
-                    <span class="art-line w-60"></span>
-                    <span class="art-line w-80"></span>
-                    <span class="art-line w-40"></span>
-                  </div>
-                </div>
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Security</span>
+              <div class="card-links">
+                <a href="https://github.com/VaikunthAnkola/DepVault" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="DepVault GitHub repository">
+                  <span>GitHub</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://depvault.netlify.app" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="DepVault Live Demo">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
               </div>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-year">2026</span>
-                <span class="project-category">Web Platform</span>
-              </div>
-              <h3 class="project-title">CloudTask - Collaborative Workspace</h3>
-              <p class="project-desc">
-                A real-time project management dashboard with Kanban boards, live task updates, role-based authentication, and performance metrics.
-              </p>
-              <div class="project-tech">
-                <span>React</span>
-                <span>Node.js</span>
-                <span>Socket.io</span>
-                <span>MongoDB</span>
-              </div>
-              <div class="project-links">
-                <a href="#projects" class="project-link primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span>Live Preview</span>
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener" class="project-link secondary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Code</span>
-                </a>
-              </div>
+            <h3 class="card-title">DepVault — A Security Barrier</h3>
+            <p class="card-desc">
+              A security barrier that downloads npm or PyPI packages from official registries, verifies their cryptographic hash, inspects them strictly in memory without executing code, and returns an Allow / Warn / Block verdict with evidence.
+            </p>
+            <div class="card-tags">
+              <span>JavaScript</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>Node.js</span>
+              <span>Express</span>
             </div>
           </article>
 
           <!-- Project 2 -->
-          <article class="project-card">
-            <div class="project-preview">
-              <div class="preview-badge">E-Commerce</div>
-              <div class="project-art gradient-art-2">
-                <div class="art-window">
-                  <div class="art-bar"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
-                  <div class="art-content">
-                    <span class="art-line w-80"></span>
-                    <span class="art-line w-50"></span>
-                    <span class="art-line w-70"></span>
-                  </div>
-                </div>
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Platform</span>
+              <div class="card-links">
+                <a href="https://keep-connect.replit.app/" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="KeepConnect Live Demo">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
               </div>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-year">2025</span>
-                <span class="project-category">Storefront</span>
-              </div>
-              <h3 class="project-title">NovaStore - Modern E-Commerce Hub</h3>
-              <p class="project-desc">
-                High-converting shopping experience featuring product catalog filtering, cart persistence, Stripe checkout flow, and inventory management.
-              </p>
-              <div class="project-tech">
-                <span>TypeScript</span>
-                <span>Next.js</span>
-                <span>Tailwind CSS</span>
-                <span>Stripe API</span>
-              </div>
-              <div class="project-links">
-                <a href="#projects" class="project-link primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span>Live Preview</span>
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener" class="project-link secondary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Code</span>
-                </a>
-              </div>
+            <h3 class="card-title">KeepConnect — Real Projects, Real Growth</h3>
+            <p class="card-desc">
+              A platform connecting student skills with real project opportunities—allowing users to explore student services, review published work, discuss project scope, and collaborate.
+            </p>
+            <div class="card-tags">
+              <span>Web App</span>
+              <span>Student Services</span>
+              <span>Collaboration</span>
             </div>
           </article>
 
           <!-- Project 3 -->
-          <article class="project-card">
-            <div class="project-preview">
-              <div class="preview-badge">AI & Data</div>
-              <div class="project-art gradient-art-3">
-                <div class="art-window">
-                  <div class="art-bar"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
-                  <div class="art-content">
-                    <span class="art-line w-40"></span>
-                    <span class="art-line w-90"></span>
-                    <span class="art-line w-60"></span>
-                  </div>
-                </div>
+          <article class="card-item">
+            <div class="card-top">
+              <span class="card-meta">2026 · Search Engine</span>
+              <div class="card-links">
+                <a href="https://github.com/AYAZ-0007/mini-google" target="_blank" rel="noopener noreferrer" class="card-link" aria-label="MiniGoogle GitHub repository">
+                  <span>GitHub</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://mini-google-sage.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link primary" aria-label="MiniGoogle Live Demo">
+                  <span>Live Demo</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
               </div>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-year">2025</span>
-                <span class="project-category">AI Integration</span>
-              </div>
-              <h3 class="project-title">InsightAI - Smart Document Assistant</h3>
-              <p class="project-desc">
-                An intelligent query engine that processes research documents, generates summaries, extracts key citations, and visualizes conceptual trends.
-              </p>
-              <div class="project-tech">
-                <span>Python</span>
-                <span>FastAPI</span>
-                <span>Vector DB</span>
-                <span>JavaScript</span>
-              </div>
-              <div class="project-links">
-                <a href="#projects" class="project-link primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  <span>Live Preview</span>
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener" class="project-link secondary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                  <span>Code</span>
-                </a>
-              </div>
+            <h3 class="card-title">MiniGoogle — 1998 Search Engine</h3>
+            <p class="card-desc">
+              A full-stack recreation of Google's 1998 beta search engine, featuring a custom information-retrieval ranking engine inspired by Sergey Brin and Larry Page's original PageRank research.
+            </p>
+            <div class="card-tags">
+              <span>JavaScript</span>
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>Node.js</span>
+              <span>Express</span>
             </div>
           </article>
         </div>
@@ -539,236 +566,156 @@
 
     <!-- EDUCATION SECTION -->
     <section class="section" id="education">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Academic Background</span>
-          <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
-          <p class="section-subtitle">Academic foundations and continuous lifelong learning in computer science and technology.</p>
+      <div class="container fade-in">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index">05 / Education</span>
+            <h2 class="section-heading">Academic background.</h2>
+          </div>
         </div>
 
-        <div class="timeline">
-          <!-- Timeline Item 1 -->
-          <div class="timeline-item">
-            <div class="timeline-dot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="timeline-card">
-              <div class="timeline-badge">2022 - 2026</div>
-              <h3 class="timeline-title">Bachelor of Science in Computer Science</h3>
-              <h4 class="timeline-institution">University Institute of Technology</h4>
-              <p class="timeline-text">
-                Focused on Algorithms, Data Structures, Software Architecture, Database Systems, Computer Networks, and Artificial Intelligence.
-              </p>
-              <div class="timeline-highlights">
-                <span class="highlight-pill">GPA: 3.8 / 4.0</span>
-                <span class="highlight-pill">Dean's Honor List</span>
-                <span class="highlight-pill">Capstone Project Lead</span>
-              </div>
-            </div>
+        <div class="timeline-grid">
+          <div class="timeline-card">
+            <span class="timeline-period">2023</span>
+            <h3 class="timeline-title">Secondary Education</h3>
+            <p class="timeline-institution">P.V. Modi School, Jamnagar, Gujarat</p>
+            <p class="timeline-desc">Got 96.51 PR in Boards.</p>
           </div>
 
-          <!-- Timeline Item 2 -->
-          <div class="timeline-item">
-            <div class="timeline-dot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="timeline-card">
-              <div class="timeline-badge">2020 - 2022</div>
-              <h3 class="timeline-title">Higher Secondary Education (Science & Math)</h3>
-              <h4 class="timeline-institution">City Model College</h4>
-              <p class="timeline-text">
-                Majored in Physics, Advanced Mathematics, and Computer Science. Co-founded the High School Tech & Coding Society.
-              </p>
-              <div class="timeline-highlights">
-                <span class="highlight-pill">Top 5% in Science Stream</span>
-                <span class="highlight-pill">Science Olympiad Finalist</span>
-              </div>
-            </div>
+          <div class="timeline-card">
+            <span class="timeline-period">2023 — 2025</span>
+            <h3 class="timeline-title">Higher Secondary Education (Science)</h3>
+            <p class="timeline-institution">P.V. Modi School, Jamnagar, Gujarat</p>
+            <p class="timeline-desc">
+              Focused mainly on JEE and other competitive exams like BITSAT, UGEE, etc. Did well in Board exams as well.
+            </p>
           </div>
 
-          <!-- Timeline Item 3 -->
-          <div class="timeline-item">
-            <div class="timeline-dot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div class="timeline-card">
-              <div class="timeline-badge">Continuous Learning</div>
-              <h3 class="timeline-title">Specialized Web & Cloud Certifications</h3>
-              <h4 class="timeline-institution">Online Accreditations & Self-Study</h4>
-              <p class="timeline-text">
-                Completed advanced professional specializations in Full-Stack Development, Cloud Architecture, and Modern System Design patterns.
-              </p>
-              <div class="timeline-highlights">
-                <span class="highlight-pill">Meta Full-Stack Engineer</span>
-                <span class="highlight-pill">AWS Certified Cloud Practitioner</span>
-              </div>
-            </div>
+          <div class="timeline-card">
+            <span class="timeline-period">2026 — Onwards</span>
+            <h3 class="timeline-title">B.Tech in CSE (AI/ML)</h3>
+            <p class="timeline-institution">Newton School of Technology, ADYPU Campus</p>
+            <p class="timeline-desc">
+              Focusing on Data Structures and Algorithms, and Artificial Intelligence. Goal is to get an internship in GSoC.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ACHIEVEMENTS SECTION -->
-    <section class="section achievements-section" id="achievements">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Milestones & Honors</span>
-          <h2 class="section-title">Key <span class="gradient-text">Achievements</span></h2>
-          <p class="section-subtitle">Recognition earned through competitions, hackathons, and engineering impact.</p>
+    <section class="section" id="achievements">
+      <div class="container fade-in">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index">06 / Achievements</span>
+            <h2 class="section-heading">Milestones &amp; recognition.</h2>
+          </div>
         </div>
 
         <div class="achievements-grid">
-          <!-- Achievement 1 -->
-          <div class="achievement-card">
-            <div class="achievement-icon gold">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            </div>
-            <div class="achievement-content">
-              <span class="achievement-year">1st Place</span>
-              <h3 class="achievement-title">National Hackathon Winner</h3>
-              <p class="achievement-desc">
-                Won 1st prize out of 120+ teams for architecting an offline-first emergency coordination portal during the 48-hour InnovateX Hackathon.
-              </p>
-            </div>
-          </div>
+          <article class="achievement-card">
+            <span class="achievement-tag">Hackathons</span>
+            <h3 class="achievement-title">Participated in 5+ Hackathons</h3>
+            <p class="achievement-desc">
+              Smart India Hackathon, and other 12-hour hackathons as well.
+            </p>
+          </article>
 
-          <!-- Achievement 2 -->
-          <div class="achievement-card">
-            <div class="achievement-icon purple">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-            </div>
-            <div class="achievement-content">
-              <span class="achievement-year">Open Source</span>
-              <h3 class="achievement-title">500+ GitHub Stars & Contributions</h3>
-              <p class="achievement-desc">
-                Authored open source developer utilities and collaborated on widely-used community toolkits, with hundreds of developers utilizing the libraries.
-              </p>
-            </div>
-          </div>
+          <article class="achievement-card">
+            <span class="achievement-tag">Open Source</span>
+            <h3 class="achievement-title">25+ Contributions</h3>
+            <p class="achievement-desc">
+              In the last month, worked on a college project with 5 students.
+            </p>
+          </article>
 
-          <!-- Achievement 3 -->
-          <div class="achievement-card">
-            <div class="achievement-icon blue">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <div class="achievement-content">
-              <span class="achievement-year">Academic</span>
-              <h3 class="achievement-title">Dean's List of Excellence</h3>
-              <p class="achievement-desc">
-                Consistently maintained top percentile academic standings across consecutive semesters in Computer Science coursework.
-              </p>
-            </div>
-          </div>
-
-          <!-- Achievement 4 -->
-          <div class="achievement-card">
-            <div class="achievement-icon cyan">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div class="achievement-content">
-              <span class="achievement-year">Leadership</span>
-              <h3 class="achievement-title">Lead Tech Club Mentor</h3>
-              <p class="achievement-desc">
-                Organized workshops on Web Development, Git workflows, and competitive programming, mentoring over 150+ budding student developers.
-              </p>
-            </div>
-          </div>
+          <article class="achievement-card">
+            <span class="achievement-tag">Academic</span>
+            <h3 class="achievement-title">Top 5% of the Class</h3>
+            <p class="achievement-desc">
+              Consistently maintained top percentile academic standings across consecutive exams in 1st semester.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- CONTACT SECTION -->
     <section class="section" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Get In Touch</span>
-          <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
-          <p class="section-subtitle">Have an exciting idea, collaboration opportunity, or just want to say hello? Send a message below!</p>
+      <div class="container fade-in">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index">07 / Contact</span>
+            <h2 class="section-heading">Let's build something together.</h2>
+          </div>
         </div>
 
-        <div class="contact-wrapper">
-          <!-- Contact Info Cards -->
-          <div class="contact-info-panel">
-            <h3 class="contact-panel-title">Contact Information</h3>
-            <p class="contact-panel-desc">
-              I'm always open to discussing new software projects, creative ideas, or opportunities to be part of your visions.
+        <div class="contact-layout">
+          <div class="contact-info-side">
+            <p class="contact-lead">
+              I'm open to internships, open-source collaborations, and interesting software projects. Feel free to reach out directly or send a message using the form.
             </p>
 
-            <div class="contact-details">
-              <div class="contact-detail-item">
-                <div class="detail-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <div class="contact-links-panel">
+              <a href="mailto:mazrunayaz01@gmail.com" class="contact-card-link">
+                <div class="contact-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 </div>
                 <div>
-                  <span class="detail-label">Email</span>
-                  <a href="mailto:ayaz@example.com" class="detail-value">ayaz@example.com</a>
+                  <span class="contact-item-label">Email</span>
+                  <span class="contact-item-value">mazrunayaz01@gmail.com</span>
                 </div>
-              </div>
+              </a>
 
-              <div class="contact-detail-item">
-                <div class="detail-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-card-link">
+                <div class="contact-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 </div>
                 <div>
-                  <span class="detail-label">Location</span>
-                  <span class="detail-value">Available Worldwide / Remote</span>
+                  <span class="contact-item-label">GitHub</span>
+                  <span class="contact-item-value">github.com</span>
                 </div>
-              </div>
+              </a>
 
-              <div class="contact-detail-item">
-                <div class="detail-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-card-link">
+                <div class="contact-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 </div>
                 <div>
-                  <span class="detail-label">Availability</span>
-                  <span class="detail-value status-available">● Open to Full-time & Freelance</span>
+                  <span class="contact-item-label">LinkedIn</span>
+                  <span class="contact-item-value">linkedin.com</span>
                 </div>
-              </div>
-            </div>
-
-            <!-- Social Card in Contact -->
-            <div class="contact-social-box">
-              <span>Follow my work</span>
-              <div class="social-icons">
-                <a href="https://github.com" target="_blank" rel="noopener" class="social-link" title="GitHub">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
-              </div>
+              </a>
             </div>
           </div>
 
-          <!-- Contact Interactive Form -->
           <form class="contact-form" id="contactForm" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label for="name" class="form-label">Your Name</label>
-                <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Alex Johnson" required />
+                <label for="name" class="form-label">Name</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Alex Johnson" required />
               </div>
               <div class="form-group">
-                <label for="email" class="form-label">Your Email</label>
+                <label for="email" class="form-label">Email</label>
                 <input type="email" id="email" name="email" class="form-input" placeholder="alex@example.com" required />
               </div>
             </div>
 
             <div class="form-group">
               <label for="subject" class="form-label">Subject</label>
-              <input type="text" id="subject" name="subject" class="form-input" placeholder="Project Inquiry / Job Opportunity" required />
+              <input type="text" id="subject" name="subject" class="form-input" placeholder="Project inquiry or opportunity" required />
             </div>
 
             <div class="form-group">
               <label for="message" class="form-label">Message</label>
-              <textarea id="message" name="message" rows="5" class="form-input form-textarea" placeholder="Tell me about your project, timeline, and goals..." required></textarea>
+              <textarea id="message" name="message" rows="4" class="form-input form-textarea" placeholder="Tell me about your project, timeline, and goals..." required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
               <span>Send Message</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
 
-            <!-- Form Success / Error Banner -->
             <div class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></div>
           </form>
         </div>
@@ -776,31 +723,21 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer-container">
-      <div class="footer-brand">
-        <a href="#hero" class="brand-logo">
-          <span class="logo-badge">&lt;/&gt;</span>
-          <span class="logo-name">Ayaz<span class="logo-dot">.</span></span>
-        </a>
-        <p class="footer-tagline">Crafting refined software solutions with modern web standards.</p>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="#home" class="brand">Ayaz<span class="brand-dot">.</span></a>
+        <span class="footer-note">Designed &amp; Built by Ayaz</span>
       </div>
 
-      <div class="footer-links">
-        <a href="#hero">Home</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Ayaz. Designed with HTML & CSS.</p>
-        <a href="#hero" class="back-to-top" aria-label="Back to top">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
-        </a>
+      <div class="footer-right">
+        <div class="footer-socials">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:mazrunayaz01@gmail.com">Email</a>
+        </div>
+        <span class="footer-copy">© 2026 Ayaz. All rights reserved.</span>
       </div>
     </div>
   </footer>
@@ -808,4 +745,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
